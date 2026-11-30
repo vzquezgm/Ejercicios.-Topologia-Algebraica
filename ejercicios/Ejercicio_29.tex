@@ -4,5 +4,13 @@
 \end{ejercicio}
 
 \begin{demostracion}
+Sea $f:X\to Y$ un homeomorfismo local y sea $A\subseteq X$ un conjunto abierto. Para cada $x\in A$, existe una vecindad abierta $V_x\subseteq X$ de $x$ tal que $f(V_x)$ es abierto en $Y$ y la restricción $f|_{V_x}:V_x\to f(V_x)$ es un homeomorfismo.
 
+Hagamos $W_x=A\cap V_x$ para cada $x\in A$. Como $A$ y $V_x$ son abiertos en $X$, entonces $W_x$ es abierto en $X$ y, al estar contenido en $V_x$, también es abierto en $V_x$. Dado que $f|_{V_x}:V_x\to f(V_x)$ es un homeomorfismo, es abierta, por lo tanto, $f(W_x)=f|_{V_x}(W_x)$ es abierto en $f(V_x)$. Como $f(V_x)$ es abierto en $Y$, se sigue que $f(W_x)$ es abierto en $Y$.
+
+Notemos que $x\in W_x\subseteq A$ para toda $x\in A$, de modo que $A=\bigcup_{x\in A}W_x$. Por lo tanto,
+\[
+    f(A)=f\Big(\bigcup_{x\in A}W_x\Big)=\bigcup_{x\in A}f(W_x),
+\]
+el cual es abierto en $Y$ por ser unión de abiertos. Lo anterior muestra que $f$ es una función abierta.
 \end{demostracion}
