@@ -4,5 +4,7 @@
 \end{ejercicio}
 
 \begin{demostracion}
+Sea $p:E\to X$ una aplicación cubriente y sea $e\in E$. Hagamos $x=p(e)\in X$. Por definición de aplicación cubriente, existe una vecindad abierta $U_x\subseteq X$ de $x$ tal que $p^{-1}(U_x)$ admite una partición abierta $\{V_\alpha:\alpha\in\Lambda\}$ con $p|_{V_\alpha}:V_\alpha\to U_x$ homeomorfismo para cada $\alpha\in\Lambda$.
 
+Como $p(e)=x\in U_x$, se tiene que $e\in p^{-1}(U_x)$; sea $V_\alpha$ la hoja que contiene a $e$. Dado que $p$ es continua y $U_x$ es abierto en $X$, entonces $p^{-1}(U_x)$ es abierto en $E$, y como $V_\alpha$ es abierto en $p^{-1}(U_x)$, se sigue que $V_\alpha$ es una vecindad abierta de $e$ en $E$. Finalmente, como $p|_{V_\alpha}:V_\alpha\to U_x$ es un homeomorfismo, entonces $p(V_\alpha)=U_x$ es abierto en $X$ y $p|_{V_\alpha}:V_\alpha\to p(V_\alpha)$ es un homeomorfismo. Por lo tanto, $p$ es un homeomorfismo local.
 \end{demostracion}
