@@ -5,5 +5,26 @@
 \end{ejercicio}
 
 \begin{demostracion}
+Recordemos que $X\wedge Y=X\times Y/X\vee Y$. Sea $q_1:X\times Y\to X\wedge Y$ y $q_2:Y\times Y\to Y\wedge X$ las proyecciones naturales al cociente.
 
+Definamos $\tau:X\times Y \to Y\times X$ tal que $\tau(x,y)=(y,x)$. Entonces $\tau$ es un homeomorfismo, por lo tanto, $\tau$ es cociente. Se sigue que la composición $q_2\circ \tau$ es cociente.
+
+Notemos que $\tau(X\vee Y)=Y\vee X$, pues 
+\begin{align*}
+    \tau(X\vee Y)&=\tau((\{x_0\}\times Y)\cup(X\times \{y_0\}))\\
+    &=\tau(\{x_0\}\times Y)\cup\tau(X\times \{y_0\})\\
+    &=Y\times\{x_0\}\cup \{y_0\}\times X\\
+    &=Y\vee X.
+\end{align*}
+y dado que $\tau$ es biyectiva y $q_1,q_2$ son inyectivas en $X\times Y\setminus X\vee Y$ y $Y\times X\setminus Y\vee X$ respectivamente, se sigue que 
+ $q_1$ es constante en las fibras de $q_2\circ \tau$ y $q_2\circ \tau$ es constante en las fibras de $q_1$. Se sigue que existe un único homeomorfismo $\Bar{\tau}:X\wedge Y\to Y\wedge X$ tal que el siguiente diagrama conmuta
+\begin{equation*}
+    \begin{tikzcd}[column sep=1cm, row sep=1cm]
+        X\times Y\arrow[r, "\tau"] \arrow[d, "q_1"]& Y\times X\arrow[d,"q_2"]\\
+        X\wedge Y\arrow[r,"\Bar{\tau}",dashed] & Y\wedge X
+    \end{tikzcd}
+\end{equation*}
+i.e., $\Bar{\tau}\circ q_1=q_2\circ \tau$. 
+
+Finalmente, notemos que $\bar{\tau}(*_{X\wedge Y}) = \bar{\tau}(q_1(x_0, y_0)) = q_2(y_0, x_0) = *_{Y\wedge X}$. Por lo tanto, $X\wedge Y$ es homeomorfo a $Y\times X$ como espacios basados.
 \end{demostracion}

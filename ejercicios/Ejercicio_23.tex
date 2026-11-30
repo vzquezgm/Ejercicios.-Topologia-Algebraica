@@ -4,5 +4,31 @@
 \end{ejercicio}
 
 \begin{demostracion}
+Sea $P\subseteq \Omega(Y,y_0)$ tal que $P$ son subbásicos en $\Omega(Y,y_0)$. Como $P$ son subbásicos en la topología compacto abierta, existe un compacto $K\subseteq I$ y un abierto $U\subseteq Y$ tal que $P=\{f\in\Omega(Y,y_0):f(K)\subseteq U\}$.
 
+(1) Mostremos que $\mu^{-1}(P)$ es abierto. Definamos $K_1=K\cap[0,1/2]$ y $K_2=K\cap [1/2,1]$, los cuales son compactos. Sea
+\begin{align*}
+    K'_1=\{2t:t\in K_1\}\;\text{ y }\;
+    K'_2=\{2t-1:t\in K_2\}
+\end{align*}
+Entonces $K_1'$ y $K_2'$ es la imagen directa de los compactos $K_1$ y $K_2$ bajo las transformaciones continuas $t\mapsto 2t$ y $t\mapsto 2t+1$ respectivamente. Hagamos 
+\begin{align*}
+    M&=\{\alpha\in\Omega(Y,y_0):\alpha(K_1')\subseteq U\}\\
+    N&=\{\beta\in\Omega(Y,y_0):\beta(K_2')\subseteq U\}.
+\end{align*}
+ Mostremos que $\mu^{-1}(P)=M\times N$.
+
+$\subseteq)$ Sea $(\alpha,\beta)\in\mu^{-1}(P)$, entonces $(\alpha*\beta)(K)\subseteq U$. Tomemos $2t\in K_1'$, entonces $t\in K$ y $t\in[0,1/2]$, se sigue que $\alpha(2t)=\alpha*\beta(t)\in (\alpha*\beta)(K)\subseteq U$, por lo tanto, $\alpha(K_1')\subseteq U$, i.e., $\alpha\in M$. De manera similar $\beta\in N$, entonces $(\alpha,\beta)\in M\times N$.
+
+$\supseteq)$ Sea $(\alpha,\beta)\in M\times N$, entonces $\alpha(K'_1)\subseteq U$ y $\beta(K'_2)\subseteq V$. Sea $t\in K$. Si $t\in[0,1/2]$, entonces $2t\in K_1'$, se sigue que $(\alpha*\beta)(t)=\alpha(2t)\in \alpha(K_1')\subseteq U$. De manera similar, si $t\in[1/2,1]$, entonces $(\alpha*\beta)(t)\in \beta(K_2')\subseteq U$, por lo tanto, $(\alpha*\beta)(K)\subseteq U$, se concluye que $(\alpha,\beta)\in \mu^{-1}(P)$. Lo anterior muestra que $\mu$ es continua.
+
+(2) Mostremos que $j^{-1}(P)$ es abierto. Definamos $K_1=\{1-t:t\in K\}$, entonces $K_1$ es la imagen directa del compacto $K$ bajo la transformación continua $t\mapsto 1-t$, por lo tanto, $M$ es un abierto en $\Omega(Y,y_0)$. Sea 
+$$M=\{\alpha\in\Omega(Y,y_0):\alpha(K_1)\subseteq U\}$$
+Mostremos que $j(P)=M$.
+
+$\subseteq)$ Sea $\alpha\in j(P)$. Tomemos $1-t\in K_1$, entonces $t\in K$, se sigue que $\alpha(1-t)=\overline{\alpha}(t)\in \alpha(K)\subseteq U$, por lo tanto, $\alpha\in M$.
+
+$\supseteq)$ De manera recíproca. Sea $\alpha\in M$, entonces $\alpha(K_1)\subseteq U$. Tomemos $t\in K$, entonces $1-t\in K_1$, se sigue que $\overline{\alpha}(t)=\alpha(1-t)\in {\alpha}(K_1)\subseteq U$, por lo tanto, $\alpha\in j(P)$.
+
+Lo anterior muestra que $j$ es continua. 
 \end{demostracion}

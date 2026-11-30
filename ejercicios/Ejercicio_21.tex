@@ -11,5 +11,48 @@
 \end{ejercicio}
 
 \begin{demostracion}
+    Dado que $I/\partial I\cong S^1$, identifiquemos a $I/\partial I$ con $S^1$.
+    
+    Sea $q_1:X\times I\to SX$ y $q_2:X\times I/\partial I\to X\wedge S^1$ las proyecciones naturales al cociente. Definamos $\id_X\times p:X\times I\to X\times I/\partial I$, donde $p:I\to\partial I$ es la proyección natural al cocientes.
 
+    Primero observemos que $p:I\to I/\partial I$ es cerrada: si $K\subseteq I$ es cerrado, como $I$ es compacto, $K$ es compacto; como $p$ es continua, $p(K)$ es compacto, y dado que $I/\partial I\cong S^1$ es Hausdorff, se sigue que $p(K)$ es cerrado en $I/\partial I$.
+
+Sea ahora $C\subseteq X\times I$ un conjunto cerrado y tomemos $(x,y)\in (X\times(I/\partial I))\setminus (\id_X\times p)(C)$. Notemos que $\{x\}\times p^{-1}(y)\subseteq (X\times I)\setminus C$, pues si existiera $t\in p^{-1}(y)$ tal que $(x,t)\in C$, entonces $(x,y)=(\id_X\times p)(x,t)\in (\id_X\times p)(C)$, lo cual es una contradicción. 
+
+Como $(X\times I)\setminus C$ es abierto en $X\times I$, para cada $t\in p^{-1}(y)$ existen abiertos $W_t\subseteq X$ y $V_t\subseteq I$ tales que
+\[
+    (x,t)\in W_t\times V_t\subseteq (X\times I)\setminus C.
+\]
+Notemos que si $y=[t]$, para algún $t\in I$, entonces
+\begin{equation*}
+    p^{-1}(y)=\begin{cases}
+        \{t\}, & \text{ si } t\in I\setminus\partial I\\
+        \{0,1\} & \text{ si } t\in\partial I
+    \end{cases}
+\end{equation*}
+i.e., $p^{-1}(y)$ es finito. Hagamos
+\[
+    W=\bigcap_{t\in p^{-1}(\{y\})} W_t \quad \text{y} \quad V=\bigcup_{t\in p^{-1}(\{y\})} V_t.
+\]
+Como la fibra $p^{-1}(y)$ es finita, $W$ es abierto en $X$ con $x\in W$, y $V$ es abierto en $I$ con $p^{-1}(y
+)\subseteq V$. Además, si $(w,s)\in W\times V$, existe $t\in p^{-1}(y)$ tal que $s\in V_t$, y como $w\in W\subseteq W_t$, se tiene $(w,s)\in W_t\times V_t\subseteq (X\times I)\setminus C$; por lo tanto, $W\times V\subseteq (X\times I)\setminus C$.
+
+Definamos $O=(I/\partial I)\setminus p(I\setminus V)$. Como $I\setminus V$ es cerrado en $I$ y $p$ es cerrada, $O$ es abierto en $I/\partial I$. Más aún, $y\in O$ (pues si $y\in p(I\setminus V)$, existiría $t\in I\setminus V$ con $t\in p^{-1}(y)\subseteq V$, contradicción) y $p^{-1}(O)\subseteq V$ (ya que $p(s)\in O$ implica $s\notin I\setminus V$).
+
+Así, $W\times O$ es una vecindad abierta de $(x,y)$ en $X\times(I/\partial I)$. Veamos que $(W\times O)\cap(\id_X\times p)(C)=\emptyset$. Supongamos que existe $(w,z)\in (W\times O)\cap(\id_X\times p)(C)$; entonces existe $(w',s)\in C$ tal que $(w,z)=(\id_X\times p)(w',s)=(w',p(s))$. Se sigue que $w'=w\in W$ y $p(s)=z\in O$, de donde $s\in p^{-1}(O)\subseteq V$, y por lo tanto $(w',s)\in W\times V\subseteq (X\times I)\setminus C$, lo cual es una contradicción. En consecuencia,
+\[
+    (x,y)\in W\times O\subseteq (X\times(I/\partial I))\setminus (\id_X\times p)(C),
+\]
+lo que prueba que $(\id_X\times p)(C)$ es cerrado. Por lo tanto, $\id_X\times p$ es una función continua, sobreyectiva y cerrada, i.e., es una función cociente.
+
+Hagamos ahora $q=q_2\circ(\id_X\times p):X\times I\to X\wedge S^1$. Por ser composición de funciones cociente, $q$ es una función cociente. Comparemos las fibras de $q$ y $q_1$. Para cualquier $(x,t)\in X\times I$, se tiene $q(x,t)=q_2(x,p(t))$, por lo que
+\begin{align*}
+    q(x,t)=*_{X\wedge S^1} &\iff (x,p(t))\in (X\times\{1\})\cup(\{x_0\}\times S^1)\\
+    &\iff p(t)=1 \text{ o } x=x_0\\
+    &\iff t\in \partial I \text{ o } x=x_0\\
+    &\iff (x,t)\in A=(X\times \partial I)\cup (\{x_0\}\times I)\\
+    &\iff q_1(x,t)=*_{SX}.
+\end{align*}
+Por lo anterior, también se cumple que
+$(x,t)\notin X\wedge S^1$ si y solo si $(x,p(t))\notin A$. Dado que $q_1$ es in- yectiva en $X\setminus A$ y $q$ es inyectiva $X\setminus X\wedge S^1$, entonces  $q_1(x,t)=q_1(x',t')$ si y sólo si $q(x,t)=q(x',t')$. Se sigue que $q$ es constante en las fibras de $q_1$ y $q_1$ es constante en las fibras de $q$. Entonces, existe un único homeomorfismo $h:SX\to X\wedge S^1$ tal que $h\circ q_1=q=q_2\circ(\id_X\times p)$, i.e., que hace conmutar el diagrama anterior. Finalmente, como $h(*_{SX})=h(q_1(x_0,0))=q(x_0,0)=*_{X\wedge S^1}$, se concluye que $SX\cong X\wedge S^1$ como espacios basados.
 \end{demostracion}
