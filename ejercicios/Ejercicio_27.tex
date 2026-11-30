@@ -4,5 +4,32 @@
 \end{ejercicio}
 
 \begin{demostracion}
+Recordemos que 
+$\exp:\mathbb{R}\to S^1$, dada por 
+$$\exp(t)=e^{2\pi it}=(\cos(2\pi t),\operatorname{sen}(2\pi t)),$$ 
+la cuál es continua, sobreyectiva (pues $\exp(I)=S^1$) y es un homomorfismo de $(\mathbb{R},+)$ en $(S^1,\cdot)$ con $\ker(\exp)=\mathbb{Z}$.
 
+Mostremos primero que, tomando $U=S^1\setminus\{1\}$, la restricción $\exp|_{(0,1)}:(0,1)\to U$ es un homeomorfismo. Como $(0,1)\cap\mathbb{Z}=\emptyset$ y $\ker(\exp)=\mathbb{Z}$, se tiene que $\exp((0,1))\subseteq U$, de modo que $\exp|_{(0,1)}$ está bien definida y es continua por ser restricción de $\exp$. Para ver que es inyectiva, sean $s,t\in(0,1)$ tales que $\exp(s)=\exp(t)$; entonces $\exp(s-t)=1$, por lo que $s-t\in\mathbb{Z}$. Dado que $|s-t|<1$, se sigue que $s=t$. Para ver que es sobreyectiva, sea $z\in U$; como $\exp(I)=S^1$, existe $t\in I$ tal que $\exp(t)=z$, y puesto que $\exp(0)=\exp(1)=1\neq z$, necesariamente $t\in(0,1)$. Mostremos ahora que $\exp|_{(0,1)}$ es cerrada. Sea $C\subseteq(0,1)$ cerrado en $(0,1)$; entonces existe un cerrado $F\subseteq I$ tal que $C=F\cap(0,1)$. Como $(\exp|_I)^{-1}(U)=(0,1)$, se cumple que
+\[
+    \exp|_{(0,1)}(C)=\exp|_I\big(F\cap(\exp|_I)^{-1}(U)\big)=\exp|_I(F)\cap U.
+\]
+Dado que $F$ es un cerrado del compacto $I$, entonces $F$ es compacto; como $\exp$ es continua, $\exp|_I(F)$ es compacto en el espacio Hausdorff $S^1$ y, por lo tanto, cerrado en $S^1$. Se sigue que $\exp|_{(0,1)}(C)=\exp|_I(F)\cap U$ es cerrado en $U$. Al ser continua, biyectiva y cerrada, concluimos que $\exp|_{(0,1)}:(0,1)\to U$ es un homeomorfismo.
+
+Tomemos ahora un punto arbitrario $x\in S^1$ y definamos $U_x=S^1\setminus\{-x\}$. Como $S^1$ es Hausdorff, $\{-x\}$ es cerrado en $S^1$, por lo que $U_x$ es una vecindad abierta de $x$ (pues $x\neq -x$). Determinemos la preimagen $\exp^{-1}(U_x)$. Como $\exp$ es sobreyectiva, existe $t_0\in\mathbb{R}$ tal que $\exp(t_0)=-x$. Para cualquier $t\in\mathbb{R}$, tenemos que
+\[
+    \exp(t)=-x=\exp(t_0)\iff\exp(t-t_0)=1\iff t-t_0\in\mathbb{Z}\iff t\in t_0+\mathbb{Z}.
+\]
+Por lo tanto,
+\[
+    \exp^{-1}(U_x)=\mathbb{R}\setminus\exp^{-1}(\{-x\})=\mathbb{R}\setminus(t_0+\mathbb{Z})=\bigcup_{n\in\mathbb{Z}}(t_0+n,t_0+n+1).
+\]
+Hagamos $V_n=(t_0+n,t_0+n+1)$ para cada $n\in\mathbb{Z}$. Cada $V_n$ es abierto en $\mathbb{R}$ y si $n\neq m$ (digamos $n<m$), entonces $t_0+n+1\le t_0+m$, de modo que $V_n\cap V_m=\emptyset$. Se sigue que $\{V_n:n\in\mathbb{Z}\}$ es una partición abierta de $\exp^{-1}(U_x)$.
+
+Finalmente, mostremos que $\exp|_{V_n}:V_n\to U_x$ es un homeomorfismo para cada $n\in\mathbb{Z}$. Definamos la traslación $\tau_n:V_n\to(0,1)$ por $\tau_n(t)=t-t_0-n$ y la rotación $R_{-x}:U\to U_x$ por $R_{-x}(z)=(-x)z$. Notemos que $R_{-x}$ está bien definida, pues si $z\in U$ entonces $z\neq 1$ y así $(-x)z\neq -x$. Además, $\tau_n$ es un homeomorfismo con inversa $s\mapsto s+t_0+n$, y $R_{-x}$ es un homeomorfismo con inversa $w\mapsto (-x)^{-1}w$. Para toda $t\in V_n$, usando que $\exp$ es homomorfismo y que $\exp(-n)=1$, se tiene que
+\begin{align*}
+    (R_{-x}\circ\exp|_{(0,1)}\circ\tau_n)(t)&=(-x)\exp(t-t_0-n)\\
+    &=\exp(t_0)\exp(t)\exp(-t_0)\exp(-n)\\
+    &=\exp(t),
+\end{align*}
+i.e., $\exp|_{V_n}=R_{-x}\circ\exp|_{(0,1)}\circ\tau_n$. Por ser composición de homeomorfismos, $\exp|_{V_n}:V_n\to U_x$ es un homeomorfismo para todo $n\in\mathbb{Z}$. Lo anterior muestra que $\exp:\mathbb{R}\to S^1$ es una aplicación cubriente.
 \end{demostracion}

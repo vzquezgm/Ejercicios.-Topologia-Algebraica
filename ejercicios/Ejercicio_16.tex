@@ -4,5 +4,44 @@
 \end{ejercicio}
 
 \begin{demostracion}
+    Recordemos que $\Pi_0(X,x_0)\cong\pi_0(X)$, i.e., las clases de homotopía de orden 0 esta en biyección con las componentes por trayectoría de $X$.
 
+    Sea $p_j:\prod_{i\in I} X_j\to X_i$ las proyecciones naturales para cada $j\in I$. Entonces inducen las siguientes funciones
+    \begin{equation*}
+        p_{j*}:\pi_0\Big(\medprod_{i\in I} X_j\Big)\to \pi_0(X_i)\text{ para cada } j\in I.
+    \end{equation*}
+    Sea $\rho_{j\in I}:\prod_{j\in I}\pi_0(X_j)\to \pi_0(X_j)$ las respectivas proyecciones naturales. Por la propiedad universal del producto en la categoría de conjuntos 
+    \begin{equation*}
+        F:\pi_0\Big(\medprod_{i\in I} X_i\Big)\to\medprod_{i\in I} \pi_0(X_i)
+    \end{equation*}
+    es la única función que hace conmutar el siguiente diagrama para toda $j\in I$
+    \begin{equation*}
+        \begin{tikzcd}[row sep= 1.2cm]
+            \pi_0\big(\medprod_{i\in I}X_i\big) \arrow[r,"p_{j*}"] \arrow[d, "F"', dashed]& \pi_0(X_j)\\
+            \prod_{i\in I}\pi_0(X_i)\arrow[ur, "\rho_j"']
+        \end{tikzcd}
+    \end{equation*}
+    Mostremos que $F$ es inyectiva. Sea $x,y\in\prod_{i\in I}X_i$ tal que
+    \begin{equation*}
+        F\langle x\rangle=F\langle y\rangle\implies
+        \rho_{j}(F\langle x\rangle)=\rho_j(F\langle y\rangle).
+    \end{equation*}
+     por lo tanto, $p_{j*}\langle x\rangle=p_{j*}\langle y\rangle$ para toda $j\in I$. Por definición 
+     \begin{equation*}
+         \langle x_j\rangle=\langle p_j(x)\rangle=
+         \langle p_j(y)\rangle=\langle y_j\rangle,
+     \end{equation*}
+     i.e., existe una trayectoria $\sigma_j:I\to X_j$ tal que $\sigma_j(0)=x_j$ y $\sigma_j(1)=y_j$. Por la propiedad universal del producto en la categoría de espacios topológicos, existe una única función continua $\sigma: I\to\prod_{i\in I}X_i$ tal que el siguiente diagrama conmuta para toda $j\in I$
+      \begin{equation*}
+        \begin{tikzcd}[row sep= 1.2cm]
+            I \arrow[r,"\sigma_{j}"] \arrow[d, "\sigma"', dashed]& X_j\\
+            \prod_{i\in I}X_i\arrow[ur, "p_j"']
+        \end{tikzcd}
+    \end{equation*}
+    i.e., $p_j\circ \sigma=\sigma_j$. Se sigue que 
+    \begin{align*}
+        &p_j(\sigma(0))=\sigma_j(0)=x_j \text{ y }\\
+        &p_j(\sigma(1))=\sigma_j(1)=y_j
+    \end{align*}
+    para todo $j\in I$, por lo tanto, $\sigma(0)=x$ y $\sigma(1)=y$, i.e., $\langle x\rangle=\langle y\rangle$.
 \end{demostracion}

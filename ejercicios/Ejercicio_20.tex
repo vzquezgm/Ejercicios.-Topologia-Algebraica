@@ -61,10 +61,10 @@ Mostremos que $\overline{\Phi}$ es inyectiva. Sean $f,g\in \map((SX,*),(Y,y_0))$
 Como $I$ es localmente compacto (Hausdorff), $\Phi_1:\map((X\times I)\times I,Y)\to \map(X\times I,\map(I,Y))$ es biyectiva, por lo que existe una función continua $K=\Phi_1^{-1}(H):(X\times I)\times I\to Y$ tal que $K((x,t),s)=H(x,t)(s)$. Definamos ahora la función continua $K':(X\times I)\times I\to Y$ por $K'((x,s),t)=K((x,t),s)=H(x,t)(s)$.
 
 Veamos que $K'$ es constante en las fibras de $p\times \id_I:(X\times I)\times I\to SX\times I$. Para cualquier $t\in I$:
-\begin{itemize}
+\begin{enumerate}
     \item si $(x,s)\in X\times \partial I$, como $H(x,t)\in \Omega(Y,y_0)$, se tiene $K'((x,s),t)=H(x,t)(s)=y_0$;
     \item si $(x_0,s)\in \{x_0\}\times I$, como $H(x_0,t)=c_{y_0}$, se tiene $K'((x_0,s),t)=H(x_0,t)(s)=c_{y_0}(s)=y_0$.
-\end{itemize}
+\end{enumerate}
 Así, $K'$ es constante con valor $y_0$ en $A\times I$ (y por tanto en cada fibra de $p\times \id_I$). Como $p:X\times I\to SX$ es cociente e $I$ es localmente compacto, la función $p\times \id_I:(X\times I)\times I\to SX\times I$ es cociente; por la propiedad universal del cociente, existe una única función continua $\tilde{H}:SX\times I\to Y$ tal que $\tilde{H}\circ (p\times \id_I)=K'$, i.e., $\tilde{H}([x,s],t)=H(x,t)(s)$.
 
 Verifiquemos que $\tilde{H}$ es una homotopía basada entre $f$ y $g$. Tenemos

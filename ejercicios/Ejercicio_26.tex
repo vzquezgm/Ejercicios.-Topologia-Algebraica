@@ -5,5 +5,59 @@
 \end{ejercicio}
 
 \begin{demostracion}
+Sean $[f],[g],[h],[k]\in[(SS^{n-2},*),(\Omega(X,x_0),c_{x_0})]$. Recordemos que, para cualesquiera funciones continuas basadas $u,w:(SS^{n-2},*)\to(\Omega(X,x_0),c_{x_0})$, las operaciones $\#$ y $\cdot$ están dadas por
+\[
+    [u]\#[w]=[\mu\circ(u,w)] \quad \text{y} \quad [u]\cdot[w]=[(u\vee w)\circ v],
+\]
+donde $(u,w)[z,s]=(u[z,s],w[z,s])$, $\mu(\alpha,\beta)=\alpha*\beta$ y
+\[
+    ((u\vee w)\circ v)[z,s]=
+    \begin{cases}
+        u[z,2s], & \text{si } 0\le s\le 1/2;\\
+        w[z,2s-1], & \text{si } 1/2\le s\le 1.
+    \end{cases}
+\]
 
+Mostremos que $([f]\#[g])\cdot([h]\#[k])=([f]\cdot[h])\#([g]\cdot[k])$. Por definición,
+\[
+    ([f]\#[g])\cdot([h]\#[k])=[\mu\circ(f,g)]\cdot[\mu\circ(h,k)]=\big[\big((\mu\circ(f,g))\vee(\mu\circ(h,k))\big)\circ v\big].
+\]
+Para todo $[z,s]\in SS^{n-2}$, tenemos que
+\begin{align*}
+    \big(\big((\mu\circ(f,g))\vee(\mu\circ(h,k))\big)\circ v\big)[z,s]
+    &=
+    \begin{cases}
+        (\mu\circ(f,g))[z,2s], & \text{si } 0\le s\le 1/2;\\
+        (\mu\circ(h,k))[z,2s-1], & \text{si } 1/2\le s\le 1.
+    \end{cases}\\
+    &=
+    \begin{cases}
+        f[z,2s]*g[z,2s], & \text{si } 0\le s\le 1/2;\\
+        h[z,2s-1]*k[z,2s-1], & \text{si } 1/2\le s\le 1.
+    \end{cases}
+\end{align*}
+
+Por otro lado,
+\[
+    ([f]\cdot[h])\#([g]\cdot[k])=[(f\vee h)\circ v]\#[(g\vee k)\circ v]=\big[\mu\circ\big((f\vee h)\circ v,(g\vee k)\circ v\big)\big].
+\]
+Evaluando en cualquier $[z,s]\in SS^{n-2}$, se obtiene
+\begin{align*}
+    \big(\mu\circ\big((f\vee h)\circ v,(g\vee k)\circ v\big)\big)[z,s]
+    &=\big(((f\vee h)\circ v)[z,s]\big)*\big(((g\vee k)\circ v)[z,s]\big)\\
+    &=
+    \begin{cases}
+        f[z,2s]*g[z,2s], & \text{si } 0\le s\le 1/2;\\
+        h[z,2s-1]*k[z,2s-1], & \text{si } 1/2\le s\le 1.
+    \end{cases}
+\end{align*}
+
+De lo anterior se sigue que
+\[
+    \big((\mu\circ(f,g))\vee(\mu\circ(h,k))\big)\circ v=\mu\circ\big((f\vee h)\circ v,(g\vee k)\circ v\big),
+\]
+y, por lo tanto,
+\[
+    ([f]\#[g])\cdot([h]\#[k])=([f]\cdot[h])\#([g]\cdot[k]).
+\]
 \end{demostracion}

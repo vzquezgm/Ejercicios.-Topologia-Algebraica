@@ -8,5 +8,74 @@
 \end{ejercicio}
 
 \begin{demostracion}
+(1) Mostremos que $\map((S^0,-1),(Y,y_0))\cong\map(\{1\},Y)$. Recordemos que $S^0=\{-1,1\}$ tiene la topología discreta. Hagamos
+\begin{align*}
+    \phi:\map((S^0,-1),(Y,y_0))&\to\map(\{1\},Y)\\
+    f&\mapsto f|_{\{1\}},
+\end{align*}
+la cual está bien definida pues la restricción de una función continua es continua. Por otro lado, definamos
+\[
+    \psi:\map(\{1\},Y)\to\map((S^0,-1),(Y,y_0))
+\]
+donde, para cada $g\in\map(\{1\},Y)$, la función $\psi(g):S^0\to Y$ está dada por
+\[
+    \psi(g)(x)=
+    \begin{cases}
+        y_0, & \text{si } x=-1;\\
+        g(1), & \text{si } x=1.
+    \end{cases}
+\]
+Como $S^0$ tiene la topología discreta, $\psi(g)$ es continua, y como $\psi(g)(-1)=y_0$, entonces $\psi(g)$ es basada, i.e., $\psi$ está bien definida.
 
+Mostremos que $\psi$ es la inversa de $\phi$. Sea $f\in\map((S^0,-1),(Y,y_0))$; como $f$ es basada, se tiene que 
+$$\psi(\phi(f))(-1)=y_0=f(-1)\text{ \; y\; }\psi(\phi(f))(1)=\phi(f)(1)=f(1),$$ 
+por lo tanto, 
+$$\psi\circ\phi=\id_{\map((S^0,-1),(Y,y_0))}.$$ 
+Por otro lado, sea $g\in\map(\{1\},Y)$; entonces $\phi(\psi(g))(1)=\psi(g)(1)=g(1)$, por lo tanto, $$\phi\circ\psi=\id_{\map(\{1\},Y)}.$$
+
+Mostremos ahora que $\phi$ es continua. Sea $P=\{g\in\map(\{1\},Y):g(K)\subseteq U\}$ un abierto subbásico en $\map(\{1\},Y)$, donde $K\subseteq\{1\}$ es compacto y $U\subseteq Y$ es abierto. Como $K$ también es compacto en $S^0$, se tiene que
+\begin{align*}
+    \phi^{-1}(P)&=\{f\in\map((S^0,-1),(Y,y_0)):\phi(f)(K)\subseteq U\}\\
+    &=\{f\in\map((S^0,-1),(Y,y_0)):f(K)\subseteq U\},
+\end{align*}
+el cual es un abierto subbásico en $\map((S^0,-1),(Y,y_0))$. Por lo tanto, $\phi$ es continua.
+
+Mostremos que $\psi$ es continua. Sea $Q=\{f\in\map((S^0,-1),(Y,y_0)):f(K)\subseteq U\}$ un abierto subbásico en $\map((S^0,-1),(Y,y_0))$, donde $K\subseteq S^0$ es compacto y $U\subseteq Y$ es abierto. Entonces $$\psi^{-1}(Q)=\{g\in\map(\{1\},Y):\psi(g)(K)\subseteq U\}.$$ 
+Si $-1\in K$ y $y_0\notin U$, entonces para toda $g\in\map(\{1\},Y)$ se cumple $\psi(g)(-1)=y_0\notin U$, por lo tanto, $\psi^{-1}(Q)=\emptyset$, el cual es abierto en $\map(\{1\},Y)$. En otro caso (i.e., si $-1\notin K$, o bien $-1\in K$ y $y_0\in U$). 
+
+Hagamos $K'=K\cap\{1\}$, el cual es compacto en $\{1\}$ (pues $K'=\emptyset$ o $K'=\{1\}$). Notemos que si $-1\notin K$, entonces $K=K'$ y $\psi(g)(K)=g(K')$; mientras que si $-1\in K$ y $y_0\in U$, entonces $\psi(g)(-1)=y_0\in U$, de modo que en ambos casos $\psi(g)(K)\subseteq U$ si y sólo si $g(K')\subseteq U$. Se sigue que
+\[
+    \psi^{-1}(Q)=\{g\in\map(\{1\},Y):g(K')\subseteq U\},
+\]
+el cual es un abierto subbásico en $\map(\{1\},Y)$. Por lo tanto, $\psi$ es continua. Lo anterior muestra que $\phi$ es un homeomorfismo, i.e., $\map((S^0,-1),(Y,y_0))\cong\map(\{1\},Y)$.
+
+(2) Mostremos que $\map(\{1\},Y)\cong Y$. Definamos
+\begin{align*}
+    ev_1:\map(\{1\},Y)&\to Y \\
+    g&\mapsto g(1).
+\end{align*}
+ y también 
+ \begin{align*}
+     \theta:Y&\to\map(\{1\},Y)\\
+     y&\mapsto c_y,
+ \end{align*}
+donde $c_y:\{1\}\to Y$ es la función constante con valor $y$ (la cual es continua).
+
+Mostremos que $\theta$ es la inversa de $ev_1$. Para toda $g\in\map(\{1\},Y)$ se tiene que 
+$$\theta(ev_1(g))(1)=c_{g(1)}(1)=g(1),$$
+entonces $\theta\circ ev_1=\id_{\map(\{1\},Y)}$. Por otro lado, para toda $y\in Y$ se tiene que $ev_1(\theta(y))=c_y(1)=y$, entonces $ev_1\circ\theta=\id_Y$.
+
+Mostremos que $ev_1$ es continua. Sea $U\subseteq Y$ un abierto, entonces
+\begin{align*}
+    ev_1^{-1}(U)&=\{g\in\map(\{1\},Y):g(1)\in U\}\\
+    &=\{g\in\map(\{1\},Y):g(\{1\})\subseteq U\}.
+\end{align*}
+Como $\{1\}$ es compacto en $\{1\}$, se sigue que $ev_1^{-1}(U)$ es un abierto subbásico en $\map(\{1\},Y)$, por lo tanto, $ev_1$ es continua.
+
+Finalmente, mostremos que $\theta$ es continua. Sea $P=\{g\in\map(\{1\},Y):g(K)\subseteq U\}$ un abierto subbásico en $\map(\{1\},Y)$, donde $K\subseteq\{1\}$ es compacto y $U\subseteq Y$ es abierto. Si $K=\emptyset$, entonces $c_y(\emptyset)=\emptyset\subseteq U$ para toda $y\in Y$, por lo tanto, $\theta^{-1}(P)=Y$, el cual es abierto en $Y$. Si $K=\{1\}$, entonces
+\[
+    \theta^{-1}(P)=\{y\in Y:c_y(\{1\})\subseteq U\}=\{y\in Y:y\in U\}=U,
+\]
+el cual también es abierto en $Y$. Se sigue que $\theta$ es continua. Lo anterior muestra que $ev_1$ es un homeomorfismo, i.e., $\map(\{1\},Y)\cong Y$.
 \end{demostracion}
+

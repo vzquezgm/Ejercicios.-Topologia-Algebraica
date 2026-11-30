@@ -5,5 +5,50 @@
 \end{ejercicio}
 
 \begin{demostracion}
+Recordemos que el cono reducido de $(X,x_0)$ es el espacio cociente $CX=C(X,x_0)=(X\times I)/((X\times\{1\})\cup(\{x_0\}\times I))$ con punto base $*=(X\times\{1\})\cup(\{x_0\}\times I)$. 
 
+Sea $p:X\times I\to CX$ la proyección natural al cociente, definamos la función continua $j:X\to X\times I$ por $j(x)=(x,0)$ y sea $i:X\hookrightarrow CX$ la inclusión dada por $i(x)=[x,0]$. Notemos que $p\circ j=i$ y que $i(x_0)=[x_0,0]=*$.
+
+\noindent $\Rightarrow)$ Supongamos que $f\simeq c_{y_0}$ (como funciones basadas). Entonces existe una homotopía continua $H:X\times I\to Y$ tal que, para cualesquiera $x\in X$ y $t\in I$,
+\begin{align*}
+    &H(x,0)=f(x), \tag*{(1)}\\
+    &H(x,1)=y_0, \tag*{(2)}\\
+    &H(x_0,t)=y_0. \tag*{(3)}
+\end{align*}
+Mostremos que $H$ pasa al cociente. Por (2) y (3), $H$ es constante con valor $y_0$ en $(X\times\{1\})\cup(\{x_0\}\times I)$, por lo que $H$ es constante en las fibras de $p$. Por la propiedad universal del cociente, existe una única función continua $F:CX\to Y$ tal que el siguiente diagrama conmuta:
+\begin{equation*}
+    \begin{tikzcd}[column sep=1cm, row sep=1cm]
+        X\times I \arrow[r, "H"] \arrow[d, "p"'] & Y \\
+        CX \arrow[ur, dashed, "F"'] &
+    \end{tikzcd}
+\end{equation*}
+i.e., $F\circ p=H$. Además, $F$ es basada, pues $F(*)=F(p(x_0,0))=H(x_0,0)=y_0$.
+
+Veamos que $F$ extiende a $f$. Para toda $x\in X$, usando que $p\circ j=i$, se tiene que
+\begin{align*}
+    (F\circ i)(x)&=(F\circ p\circ j)(x)\\
+    &=(H\circ j)(x)\\
+    &=H(x,0)\\
+    &=f(x),
+\end{align*}
+i.e., $F\circ i=f$. Por lo tanto, $f$ se extiende a $CX$.
+
+\noindent $\Leftarrow)$ Supongamos que $f$ se extiende a $CX$, i.e., existe una función continua $F:CX\to Y$ tal que el siguiente diagrama conmuta:
+\begin{equation*}
+    \begin{tikzcd}[column sep=1cm, row sep=1cm]
+        X \arrow[r, hook, "i"] \arrow[dr, "f"'] & CX \arrow[d, "F", dashed] \\
+        & Y
+    \end{tikzcd}
+\end{equation*}
+i.e., $F\circ i=f$. Notemos que, como $i(x_0)=[x_0,0]=*$ y $f$ es basada, entonces
+\[
+    F(*)=F(i(x_0))=f(x_0)=y_0.
+\]
+Hagamos $H=F\circ p:X\times I\to Y$, la cual es continua por ser composición de funciones continuas. Entonces, para cualesquiera $x\in X$ y $t\in I$,
+\begin{align*}
+    H(x,0)&=F(p(x,0))=F[x,0]=(F\circ i)(x)=f(x),\\
+    H(x,1)&=F(p(x,1))=F(*)=y_0=c_{y_0}(x),\\
+    H(x_0,t)&=F(p(x_0,t))=F(*)=y_0.
+\end{align*}
+Por lo tanto, $H$ es testigo de que $f\simeq c_{y_0}$.
 \end{demostracion}

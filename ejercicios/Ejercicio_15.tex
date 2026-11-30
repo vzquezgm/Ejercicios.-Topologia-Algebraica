@@ -5,7 +5,7 @@
         T^{(X,x_0)}:[(I^q/\partial I^q,*),(X,x_0)]&\to[(S^q,*),(X,x_0)]\\
         [\alpha]&\mapsto [\alpha\circ h],
     \end{align*}
-    donde $h$ es el homeomorfismo presentado en \ref{eq:iso_In/partial_In_to_Sn}. Mostrar que $T$ es una equivalencia natural, i.e., para cualquier función continua basada $f:(X,x_0)\to(Y,y_0)$, el siguiente diagrama conmuta 
+    Mostrar que $T$ es una equivalencia natural, i.e., para cualquier función continua basada $f:(X,x_0)\to(Y,y_0)$, el siguiente diagrama conmuta 
      \[
     \begin{tikzcd}[column sep=1.2cm, row sep=1.2cm] 
         \bIq\arrow[r,"T^{(X,x_0)}"] \arrow[d,"f_+"'] & \text{[}(S^q,*),(X,x_0)\text{]}
@@ -16,5 +16,24 @@
 \end{ejercicio}
 
 \begin{demostracion}
-
+    Sea $h:(S^q,*)\to(I^q/\partial I^q,*)$ el homeomorfismo entre $S^q$ y $I^q/\partial I^q$.
+    
+    Sea $[\alpha]\in \bIq$, entonces
+    \begin{align*}
+        f_\#(T^{(X,x_0)}[\alpha])&=f_\#[\alpha\circ h]\\
+        &=[f\circ (\alpha\circ h)]\\
+        &=[(f\circ \alpha)\circ h]\\
+        &=T^{(Y,x_0)}[f\circ\alpha]\\
+        &= T^{(Y,x_0)}(f_+[\alpha])
+    \end{align*}
+    Se sigue que $f_\#\circ T^{(X,x_0)}=T^{(Y,x_0)}\circ f_+$.
+Finalmente, sea 
+$$S^{(X,x_0)}:\text{[}(S^q,*),(X,x_0)\text{]}\to \bIq$$
+tal que $S^{(X,x_0)}[\beta]=[\beta\circ h^{-1}]$. Hagamos $[\beta]\in :\text{[}(S^q,*),(X,x_0)\text{]}$, entonces 
+\begin{align*}
+    T^{(X,x_0)}(S^{(X,x_0)}[\beta])&=T^{(X,x_0)}[\beta\circ h^{-1}]\\
+    &=[\beta\circ h^{-1}\circ h]\\
+    &=[\beta]
+\end{align*}
+De manera análoga, $S^{(X,x_0)}(T^{(X,x_0)}[\alpha])=[\alpha]$ para cualquier $[\alpha]\in \bIq$. Por lo tanto, $T^{(X,x_0)}$ es un isomorfismo, para todo $(X,x_0)$.
 \end{demostracion}
