@@ -36,9 +36,11 @@
 \pagenumbering{roman}
 %\tableofcontents
 \pagenumbering{arabic}
-\foreach \i in {1,...,80}{
+\setcounter{ejercicio}{13}
+\foreach \i in {15,...,24}{
     \input{ejercicios/Ejercicio_\i.tex}
 }
+\setcounter{ejercicio}{13}
 %\include{1.Grupo fundamental}
 %\include{2.Topología}
 %\include{Referencias}
